@@ -1,61 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Rifa - 100 Números</title>
-<style>
-  body{font-family:Arial,sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
-  .card{background:#1e1e1e;padding:20px;border-radius:15px;max-width:600px;margin:auto}
-  input,button{padding:12px;margin:5px;border-radius:10px;border:none;width:90%;font-size:16px}
-  button{background:#25D366;color:#fff;font-weight:bold;cursor:pointer}
-  button.admin{background:#ffcc00;color:#000}
-  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:15px}
-  .num{padding:12px 0;border-radius:8px;background:#333;cursor:pointer;font-weight:bold}
-  .num.pagado{background:#ff4444}
-  .num.libre{background:#2ecc71}
-  .num.ganador{background:gold;color:#000;transform:scale(1.1)}
-  .hidden{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gorila</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+    }
+  </style>
 </head>
 <body>
-
-<div class="card" id="configCard">
-  <h1>🎟️ CONFIGURAR RIFA</h1>
-  <p>Solo lo ve el operador</p>
-  <input id="emailOperador" placeholder="Email del operador">
-  <input id="numeroGanador" type="number" min="1" max="100" placeholder="Número ganador que tú eliges (1-100)">
-  <input id="premio" placeholder="Premio Ej: 100€">
-  <input id="precio" placeholder="Precio papeleta Ej: 2€ Bizum">
-  <button onclick="guardarConfig()">GUARDAR Y GENERAR ENLACE DE RIFA</button>
-  <p id="linkGenerado"></p>
-</div>
-
-<div class="card hidden" id="rifaCard">
-  <h1 id="tituloPremio">🎁 RIFA</h1>
-  <p id="infoPrecio"></p>
-  <p>Haz Bizum y pide tu número al operador</p>
-  <div class="grid" id="grid"></div>
-  <h3>¿Tienes número? Comprueba si ganaste</h3>
-  <input id="miNumero" type="number" min="1" max="100" placeholder="Tu número">
-  <input id="miEmail" placeholder="Tu email">
-  <button onclick="comprobar()">COMPROBAR SI HE GANADO</button>
-  <p id="resultado"></p>
-  <hr>
-  <button class="admin" onclick="marcarPagado()">✅ OPERADOR: Marcar número como PAGADO</button>
-</div>
-
-<script>
-let config = JSON.parse(localStorage.getItem('rifaConfig') || 'null');
-let pagados = JSON.parse(localStorage.getItem('pagados') || '[]');
-
-function guardarConfig(){
-  config = {
-    email: document.getElementById('emailOperador').value,
-    ganador: document.getElementById('numeroGanador').value,
-    premio: document.getElementById('premio').value,
-    precio: document.getElementById('precio').value
-  };
-  localStorage.setItem('rifaConfig', JSON.stringify(config));
-  mostrarRifa();
-  document.getElementById('linkGenerado').innerHTML = "Enlace para enviar: <br><b>" + window.location.href + "?rifa=1</b><br>El participante
+  <img src="gorila.jpg" alt="Gorila">
+</body>
+</html>
